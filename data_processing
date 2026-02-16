@@ -1,0 +1,23 @@
+import pandas as pd
+import re
+
+# Load the dataset
+df = pd.read_csv("C:\web scrapping\cnn_headlines_with_categories.csv")
+
+# Convert 'Published Date' to datetime format
+df["Published Date"] = pd.to_datetime(df["Published Date"], errors="coerce")
+
+# Standardize category names
+df["Category"] = df["Category"].str.lower().str.strip()
+
+# Clean text (remove special characters)
+df["Cleaned Title"] = df["Title"].str.lower().apply(lambda x: re.sub(r"[^a-z0-9\s]", "", str(x)))
+
+# Extract word and character counts
+df["Word Count"] = df["Cleaned Title"].apply(lambda x: len(x.split()))
+df["Char Count"] = df["Cleaned Title"].apply(len)
+
+# Save cleaned data
+df.to_csv("cleaned_scrappednews.csv", index=False)
+
+print("✅ Data cleaned and saved successfully!")
